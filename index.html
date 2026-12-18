@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17324D">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex">
+<title>El Colador</title>
+<style>
+  html,body{margin:0;height:100%;background:#17324D;overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;display:block}
+  p{color:#fff;font:16px system-ui,sans-serif;text-align:center;margin-top:40vh}
+</style>
+</head>
+<body>
+<script>
+  // Marco de El Colador: muestra la app de Google a pantalla completa, sin el cartel gris.
+  // No guarda claves ni datos: la clave viaja solo en el link de cada uno (?k=...).
+  var APP = 'https://script.google.com/macros/s/AKfycbwqoU2rD5VMWzzkEVfInlSBnniP3GxKa7tYRsKN9R0oRiApWteipiMx-ukWpLsZdIfhhA/exec';
+  if (/[?&]k=/.test(location.search)) {
+    var f = document.createElement('iframe');
+    f.src = APP + location.search;
+    f.title = 'El Colador';
+    f.allow = 'clipboard-write';
+    document.body.appendChild(f);
+  } else {
+    document.body.innerHTML = '<p>Abrí El Colador con tu link.</p>';
+  }
+</script>
+</body>
+</html>
