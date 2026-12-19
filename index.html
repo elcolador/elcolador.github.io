@@ -3,16 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#17324D">
+<meta name="theme-color" content="#0D1422">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="El Colador">
 <title>El Colador</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icono-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
-  html,body{margin:0;height:100%;background:#17324D;overflow:hidden}
+  html,body{margin:0;height:100%;background:#0D1422;overflow:hidden}
   iframe{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;display:block}
-  p{color:#fff;font:16px system-ui,sans-serif;text-align:center;margin-top:40vh}
+  p{color:#F6EBDA;font:16px system-ui,sans-serif;text-align:center;margin-top:40vh}
 </style>
 </head>
 <body>
@@ -26,6 +30,17 @@
     f.title = 'El Colador';
     f.allow = 'clipboard-write';
     document.body.appendChild(f);
+    // Ficha para el acceso directo del celular: nombre, ícono y el link de cada uno. Se arma en el momento, no queda publicada.
+    var base = location.origin + location.pathname.replace(/[^\/]*$/, '');
+    var ic = function (n, t, p) { return { src: base + n, sizes: t + 'x' + t, type: 'image/png', purpose: p }; };
+    var m = document.createElement('link');
+    m.rel = 'manifest';
+    m.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify({
+      name: 'El Colador', short_name: 'El Colador', lang: 'es', start_url: location.href, scope: base, display: 'standalone',
+      background_color: '#0D1422', theme_color: '#0D1422',
+      icons: [ic('icono-192.png', 192, 'any'), ic('icono-512.png', 512, 'any'), ic('icono-android-192.png', 192, 'maskable'), ic('icono-android-512.png', 512, 'maskable')]
+    }));
+    document.head.appendChild(m);
   } else {
     document.body.innerHTML = '<p>Abrí El Colador con tu link.</p>';
   }
