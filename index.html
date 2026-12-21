@@ -28,7 +28,7 @@
     var f = document.createElement('iframe');
     f.src = APP + location.search;
     f.title = 'El Colador';
-    f.allow = 'clipboard-write';
+    f.allow = 'clipboard-write; web-share';
     document.body.appendChild(f);
     // Ficha para el acceso directo del celular: nombre, ícono y el link de cada uno. Se arma en el momento, no queda publicada.
     var base = location.origin + location.pathname.replace(/[^\/]*$/, '');
